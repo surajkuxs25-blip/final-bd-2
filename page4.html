@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday 🎂</title>
+
+<style>
+body{
+  margin:0;
+  text-align:center;
+  background:black;
+  color:white;
+  font-family:Arial;
+  overflow:hidden;
+}
+
+h1{
+  font-size:50px;
+  margin-top:40px;
+}
+
+img{
+  width:250px;
+  border-radius:20px;
+  box-shadow:0 0 20px rgba(255,255,255,0.4);
+}
+
+button{
+  padding:15px 30px;
+  border:none;
+  border-radius:10px;
+  background:#ff4d6d;
+  color:white;
+  font-size:20px;
+  cursor:pointer;
+}
+
+#final{
+  display:none;
+}
+
+/* 🎆 FIREWORK */
+.firework{
+  position:absolute;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+  0%{transform:scale(1);}
+  100%{transform:translate(var(--x),var(--y)) scale(3); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎂 Happy Birthday 🎂</h1>
+
+<button onclick="show()">Click for Surprise 🎉</button>
+
+<div id="final">
+  <br>
+  <img src="photo.jpg">
+  <p id="msg"></p>
+</div>
+
+<script>
+
+let text="Happy Birthday 🎉\n\n" +
+"May your life be full of happiness 💖\n" +
+"You are amazing 😍\n\n" +
+"Stay blessed always ✨";
+
+let i=0;
+
+function show(){
+  document.getElementById("final").style.display="block";
+  type();
+  startFireworks();
+}
+
+function type(){
+  if(i<text.length){
+    document.getElementById("msg").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(type,40);
+  }
+}
+
+/* 🎆 BIG FIREWORKS */
+function createFirework(){
+  let x = Math.random()*window.innerWidth;
+  let y = Math.random()*window.innerHeight/2;
+
+  for(let i=0;i<40;i++){   // 🔥 particles (big effect)
+    let f=document.createElement("div");
+    f.className="firework";
+
+    let angle=Math.random()*2*Math.PI;
+    let distance=150 + Math.random()*150;
+
+    let dx=Math.cos(angle)*distance+"px";
+    let dy=Math.sin(angle)*distance+"px";
+
+    f.style.left=x+"px";
+    f.style.top=y+"px";
+    f.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    f.style.setProperty('--x',dx);
+    f.style.setProperty('--y',dy);
+
+    document.body.appendChild(f);
+
+    setTimeout(()=>f.remove(),1000);
+  }
+}
+
+function startFireworks(){
+  setInterval(createFirework,700); // continuous blast
+}
+
+</script>
+
+</body>
+</html>
